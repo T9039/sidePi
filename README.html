@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SidePi — Plug-and-Play Headless USB-C Display</title>
+  <title>SidePi — Zero-Touch USB-C Headless Display</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -89,7 +89,6 @@
       font-family: 'JetBrains Mono', monospace;
     }
 
-    /* Theme utility classes */
     .bg-theme-background { background: var(--background); }
     .bg-theme-card { background: var(--card); }
     .bg-theme-sidebar { background: var(--sidebar); }
@@ -111,7 +110,6 @@
       background: var(--primary); color: var(--primary-foreground);
       font-weight: 700; font-size: 1.125rem; flex-shrink: 0;
     }
-    .step-connector { width: 2px; background: var(--border); flex-shrink: 0; margin-inline: auto; }
 
     pre { overflow-x: auto; }
     .code-block { position: relative; }
@@ -127,19 +125,6 @@
 
     .toc-link { transition: color 0.15s; }
     .toc-link:hover, .toc-link.active { color: var(--primary); }
-
-    .tab-btn {
-      padding: 0.5rem 1rem; font-weight: 500; font-size: 0.875rem;
-      border: 1px solid var(--border); cursor: pointer;
-      background: transparent; color: var(--muted-foreground);
-      transition: all 0.15s;
-    }
-    .tab-btn:first-child { border-radius: 6px 0 0 6px; }
-    .tab-btn:last-child { border-radius: 0 6px 6px 0; }
-    .tab-btn:not(:last-child) { border-right: none; }
-    .tab-btn.active { background: var(--primary); color: var(--primary-foreground); border-color: var(--primary); }
-    .tab-pane { display: none; }
-    .tab-pane.active { display: block; }
 
     .detail-toggle { cursor: pointer; user-select: none; }
     .detail-content { overflow: hidden; max-height: 0; transition: max-height 0.3s ease; }
@@ -171,10 +156,8 @@
 </head>
 <body class="antialiased">
 
-  <!-- Skip to content -->
   <a href="#top" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2 focus:rounded focus:text-sm focus:font-medium focus:bg-theme-primary focus:text-[var(--primary-foreground)]">Skip to content</a>
 
-  <!-- Mobile sidebar overlay -->
   <div id="sidebar-overlay" class="fixed inset-0 bg-black/40 z-40 hidden lg:hidden" onclick="toggleSidebar()"></div>
 
   <!-- ===================== SIDEBAR ===================== -->
@@ -191,9 +174,9 @@
         <a href="#architecture" class="toc-link block py-1.5 px-2 rounded transition-colors hover:bg-[var(--sidebar-accent)]" style="color:var(--sidebar-foreground);">Architecture</a>
         <a href="#dependencies" class="toc-link block py-1.5 px-2 rounded transition-colors hover:bg-[var(--sidebar-accent)]" style="color:var(--sidebar-foreground);">Dependencies</a>
         <a href="#step-1" class="toc-link block py-1.5 px-2 rounded transition-colors hover:bg-[var(--sidebar-accent)]" style="color:var(--sidebar-foreground);">Step 1 — Pi Hardware</a>
-        <a href="#step-2" class="toc-link block py-1.5 px-2 rounded transition-colors hover:bg-[var(--sidebar-accent)]" style="color:var(--sidebar-foreground);">Step 2 — Pi Automation</a>
+        <a href="#step-2" class="toc-link block py-1.5 px-2 rounded transition-colors hover:bg-[var(--sidebar-accent)]" style="color:var(--sidebar-foreground);">Step 2 — Smart Receiver</a>
         <a href="#step-3" class="toc-link block py-1.5 px-2 rounded transition-colors hover:bg-[var(--sidebar-accent)]" style="color:var(--sidebar-foreground);">Step 3 — Network Config</a>
-        <a href="#step-4" class="toc-link block py-1.5 px-2 rounded transition-colors hover:bg-[var(--sidebar-accent)]" style="color:var(--sidebar-foreground);">Step 4 — Compositor</a>
+        <a href="#step-4" class="toc-link block py-1.5 px-2 rounded transition-colors hover:bg-[var(--sidebar-accent)]" style="color:var(--sidebar-foreground);">Step 4 — Host Daemon</a>
         <a href="#usage" class="toc-link block py-1.5 px-2 rounded transition-colors hover:bg-[var(--sidebar-accent)]" style="color:var(--sidebar-foreground);">Daily Usage</a>
         <a href="#how-it-works" class="toc-link block py-1.5 px-2 rounded transition-colors hover:bg-[var(--sidebar-accent)]" style="color:var(--sidebar-foreground);">How It Works</a>
         <a href="#references" class="toc-link block py-1.5 px-2 rounded transition-colors hover:bg-[var(--sidebar-accent)]" style="color:var(--sidebar-foreground);">References</a>
@@ -211,7 +194,8 @@
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
         </button>
         <div class="flex items-center gap-4 ml-auto">
-          <a href="/Readme.md" class="text-sm font-medium underline-offset-2 hover:underline" style="color:var(--muted-foreground);">Markdown version</a>
+          <a href="https://github.com/T9039/sidePi" target="_blank" class="text-sm font-medium underline-offset-2 hover:underline" style="color:var(--muted-foreground);">GitHub</a>
+          <a href="https://github.com/T9039/sidePi/blob/main/README.md" target="_blank" class="text-sm font-medium underline-offset-2 hover:underline" style="color:var(--muted-foreground);">Markdown</a>
           <button id="theme-toggle" onclick="toggleTheme()" class="p-2 rounded-md transition-colors" style="background:var(--secondary);color:var(--secondary-foreground);" aria-label="Toggle dark mode">
             <svg id="sun-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
             <svg id="moon-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" class="hidden"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
@@ -224,16 +208,17 @@
     <section id="top" class="px-4 lg:px-8 pt-16 pb-12 max-w-5xl mx-auto">
       <div class="fade-in visible">
         <div class="flex items-center gap-3 mb-4">
-          <span class="badge" style="background:var(--primary);color:var(--primary-foreground);">v1.0</span>
+          <span class="badge" style="background:var(--primary);color:var(--primary-foreground);">v2.0</span>
           <span class="badge" style="background:var(--secondary);color:var(--secondary-foreground);">Raspberry Pi 4B</span>
           <span class="badge" style="background:var(--secondary);color:var(--secondary-foreground);">Linux</span>
+          <span class="badge" style="background:var(--secondary);color:var(--secondary-foreground);">Zero-Touch</span>
         </div>
         <h1 class="text-4xl lg:text-5xl font-extrabold tracking-tight mb-4" style="color:var(--foreground);">
           SidePi
-          <span class="block text-2xl lg:text-3xl font-semibold mt-1" style="color:var(--muted-foreground);">Plug-and-Play Headless USB-C Display</span>
+          <span class="block text-2xl lg:text-3xl font-semibold mt-1" style="color:var(--muted-foreground);">Zero-Touch USB-C Headless Display</span>
         </h1>
         <p class="text-lg lg:text-xl max-w-3xl leading-relaxed mb-8" style="color:var(--muted-foreground);">
-          SidePi transforms a Raspberry Pi 4 into a <strong style="color:var(--foreground);">zero-latency, hardware-accelerated secondary monitor</strong> using a single USB-C cable. By combining Linux USB Gadget Mode, a direct point-to-point network tunnel, and an optimized Wayland VNC loop, your main PC sees the Pi as a native physical monitor — with <strong style="color:var(--foreground);">no routers, no Wi-Fi, and no manual IP configuration</strong>.
+          SidePi transforms a Raspberry Pi 4 into a <strong style="color:var(--foreground);">hardware-accelerated, zero-latency secondary monitor</strong> using a single USB-C cable. By combining Linux USB Gadget Mode, a point-to-point network tunnel, and an intelligent Host-Side Daemon, your main PC sees the Pi as a native physical monitor. <strong style="color:var(--foreground);">It is completely zero-touch:</strong> plug in the cable, and your desktop expands automatically. No external routers, no Wi-Fi lag, and no keyboard shortcuts required.
         </p>
         <div class="flex flex-wrap gap-3">
           <a href="#step-1" class="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold rounded-md transition-all" style="background:var(--primary);color:var(--primary-foreground);">Get started &rarr;</a>
@@ -252,30 +237,30 @@
         <div class="card rounded-lg p-5 card-hover transition-all">
           <div class="flex items-center gap-3 mb-3">
             <span class="w-9 h-9 rounded-full flex items-center justify-center text-xs font-bold" style="background:var(--primary);color:var(--primary-foreground);">1</span>
-            <h3 class="font-semibold">True Plug-and-Play</h3>
+            <h3 class="font-semibold">Zero-Touch Automation</h3>
           </div>
-          <p class="text-sm leading-relaxed" style="color:var(--muted-foreground);">NetworkManager is locked to a spoofed hardware MAC address. The network tunnel configures itself <em>instantly</em> upon physical connection — no manual intervention required.</p>
+          <p class="text-sm leading-relaxed" style="color:var(--muted-foreground);">An intelligent background daemon detects the hardware connection, dynamically provisions a headless display output, and maps the VNC server to it autonomously. No keyboard shortcuts, no manual intervention.</p>
         </div>
         <div class="card rounded-lg p-5 card-hover transition-all">
           <div class="flex items-center gap-3 mb-3">
             <span class="w-9 h-9 rounded-full flex items-center justify-center text-xs font-bold" style="background:var(--primary);color:var(--primary-foreground);">2</span>
-            <h3 class="font-semibold">Autonomous Receiver</h3>
+            <h3 class="font-semibold">Smart Receiver Loop</h3>
           </div>
-          <p class="text-sm leading-relaxed" style="color:var(--muted-foreground);">A custom <code class="text-xs px-1 py-0.5 rounded" style="background:var(--muted);">systemd</code> override bypasses the login screen and launches a <code class="text-xs px-1 py-0.5 rounded" style="background:var(--muted);">cage</code> Wayland session automatically. No keyboard or monitor required on the Pi after initial setup.</p>
+          <p class="text-sm leading-relaxed" style="color:var(--muted-foreground);">The Pi silently monitors the USB network tunnel via a TCP port check and only launches the Wayland display when it detects an active video stream. Prevents crashes and error popups from connecting before the host is ready.</p>
         </div>
         <div class="card rounded-lg p-5 card-hover transition-all">
           <div class="flex items-center gap-3 mb-3">
             <span class="w-9 h-9 rounded-full flex items-center justify-center text-xs font-bold" style="background:var(--primary);color:var(--primary-foreground);">3</span>
-            <h3 class="font-semibold">Hardware Timings</h3>
+            <h3 class="font-semibold">Hardware Spoofing</h3>
           </div>
-          <p class="text-sm leading-relaxed" style="color:var(--muted-foreground);">Bypasses software resolution guessing by forcing strict TV-standard HDMI hardware timings to the physical monitor via the Pi's <code class="text-xs px-1 py-0.5 rounded" style="background:var(--muted);">config.txt</code>.</p>
+          <p class="text-sm leading-relaxed" style="color:var(--muted-foreground);">Bypasses software resolution guessing by forcing strict TV-standard HDMI hardware timings direct to the physical monitor via the Pi's <code class="text-xs px-1 py-0.5 rounded" style="background:var(--muted);">config.txt</code>.</p>
         </div>
         <div class="card rounded-lg p-5 card-hover transition-all">
           <div class="flex items-center gap-3 mb-3">
             <span class="w-9 h-9 rounded-full flex items-center justify-center text-xs font-bold" style="background:var(--primary);color:var(--primary-foreground);">4</span>
-            <h3 class="font-semibold">Cross-Ecosystem</h3>
+            <h3 class="font-semibold">Keyboard-less Kiosk</h3>
           </div>
-          <p class="text-sm leading-relaxed" style="color:var(--muted-foreground);">Built on open standards (<code class="text-xs px-1 py-0.5 rounded" style="background:var(--muted);">wayvnc</code>, <code class="text-xs px-1 py-0.5 rounded" style="background:var(--muted);">nmcli</code>) that work across Hyprland, Sway, GNOME, KDE, and almost any Linux distribution.</p>
+          <p class="text-sm leading-relaxed" style="color:var(--muted-foreground);">Configured to securely bypass Wayland's strict input-device requirements (<code class="text-xs px-1 py-0.5 rounded" style="background:var(--muted);">WLR_LIBINPUT_NO_DEVICES=1</code>), allowing the Pi to run entirely headless without a keyboard attached.</p>
         </div>
       </div>
     </section>
@@ -295,7 +280,7 @@
         <div class="card rounded-lg p-5 card-hover transition-all text-center">
           <span class="text-3xl mb-3 block">&#128421;</span>
           <h3 class="font-semibold text-sm mb-1">Linux Host PC</h3>
-          <p class="text-xs" style="color:var(--muted-foreground);">Desktop Environment or Compositor with VNC server support.</p>
+          <p class="text-xs" style="color:var(--muted-foreground);">Desktop Environment or Compositor with VNC server support. Hyprland recommended.</p>
         </div>
         <div class="card rounded-lg p-5 card-hover transition-all text-center">
           <span class="text-3xl mb-3 block">&#128252;</span>
@@ -317,7 +302,7 @@
         Architecture Overview
       </h2>
       <div class="card rounded-lg p-6 diagram-container overflow-hidden">
-        <svg viewBox="0 0 900 380" class="w-full h-auto" style="max-width:900px;" role="img" aria-label="Architecture diagram showing data flow from Host PC to Raspberry Pi">
+        <svg viewBox="0 0 900 420" class="w-full h-auto" style="max-width:900px;" role="img" aria-label="Architecture diagram showing data flow from Host PC to Raspberry Pi">
           <defs>
             <marker id="arrow" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto">
               <polygon points="0 0, 10 3.5, 0 7" fill="var(--primary)" />
@@ -328,62 +313,74 @@
           </defs>
 
           <!-- Host PC box -->
-          <rect x="20" y="60" width="280" height="260" rx="12" fill="var(--card)" stroke="var(--border)" stroke-width="2" />
+          <rect x="20" y="60" width="280" height="290" rx="12" fill="var(--card)" stroke="var(--border)" stroke-width="2" />
           <text x="160" y="90" text-anchor="middle" font-size="16" font-weight="700" fill="var(--foreground)">Host PC</text>
           <text x="160" y="110" text-anchor="middle" font-size="11" fill="var(--muted-foreground)">(The Broadcaster)</text>
 
-          <rect x="45" y="130" width="230" height="40" rx="6" fill="var(--muted)" stroke="var(--border)" stroke-width="1" />
-          <text x="160" y="155" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">Compositor</text>
+          <rect x="45" y="130" width="230" height="36" rx="6" fill="var(--muted)" stroke="var(--border)" stroke-width="1" />
+          <text x="160" y="153" text-anchor="middle" font-size="11" font-weight="600" fill="var(--foreground)">Hyprland Compositor</text>
 
-          <rect x="45" y="180" width="230" height="40" rx="6" fill="var(--muted)" stroke="var(--border)" stroke-width="1" />
-          <text x="160" y="205" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">wayvnc / krfb / gnome-remote-desktop</text>
+          <rect x="45" y="174" width="230" height="36" rx="6" fill="var(--muted)" stroke="var(--border)" stroke-width="1" />
+          <text x="160" y="197" text-anchor="middle" font-size="11" font-weight="600" fill="var(--foreground)">sidepi-auto.sh (Daemon)</text>
 
-          <rect x="45" y="230" width="230" height="40" rx="6" fill="var(--muted)" stroke="var(--border)" stroke-width="1" />
-          <text x="160" y="255" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">NetworkManager (10.0.0.1/24)</text>
+          <rect x="45" y="218" width="230" height="36" rx="6" fill="var(--muted)" stroke="var(--border)" stroke-width="1" />
+          <text x="160" y="241" text-anchor="middle" font-size="11" font-weight="600" fill="var(--foreground)">wayvnc (VNC Server)</text>
+
+          <rect x="45" y="262" width="230" height="36" rx="6" fill="var(--muted)" stroke="var(--border)" stroke-width="1" />
+          <text x="160" y="285" text-anchor="middle" font-size="11" font-weight="600" fill="var(--foreground)">NetworkManager (10.0.0.1/24)</text>
+
+          <rect x="45" y="306" width="230" height="28" rx="6" fill="oklch(from var(--primary) 0.9 0.05 h)" stroke="var(--border)" stroke-width="1" />
+          <text x="160" y="325" text-anchor="middle" font-size="10" font-weight="500" fill="var(--foreground)">&#9733; Dynamic HEADLESS output</text>
 
           <!-- USB-C connection -->
-          <line x1="300" y1="220" x2="430" y2="220" stroke="var(--primary)" stroke-width="2.5" marker-end="url(#arrow)" />
-          <line x1="430" y1="170" x2="300" y2="170" stroke="var(--muted-foreground)" stroke-width="2" marker-end="url(#arrow-muted)" stroke-dasharray="6,3" />
-          <text x="365" y="200" text-anchor="middle" font-size="11" fill="var(--muted-foreground)">USB-C (g_ether)</text>
-          <text x="365" y="240" text-anchor="middle" font-size="10" fill="var(--muted-foreground)">&#8593; video stream &#8595; power</text>
+          <line x1="300" y1="260" x2="430" y2="260" stroke="var(--primary)" stroke-width="2.5" marker-end="url(#arrow)" />
+          <line x1="430" y1="210" x2="300" y2="210" stroke="var(--muted-foreground)" stroke-width="2" marker-end="url(#arrow-muted)" stroke-dasharray="6,3" />
+          <text x="365" y="240" text-anchor="middle" font-size="11" fill="var(--muted-foreground)">USB-C (g_ether)</text>
+          <text x="365" y="278" text-anchor="middle" font-size="10" fill="var(--muted-foreground)">&#8593; video stream &#8595; power</text>
 
           <!-- Pi box -->
-          <rect x="440" y="60" width="280" height="260" rx="12" fill="var(--card)" stroke="var(--border)" stroke-width="2" />
+          <rect x="440" y="60" width="280" height="290" rx="12" fill="var(--card)" stroke="var(--border)" stroke-width="2" />
           <text x="580" y="90" text-anchor="middle" font-size="16" font-weight="700" fill="var(--foreground)">Raspberry Pi 4B</text>
           <text x="580" y="110" text-anchor="middle" font-size="11" fill="var(--muted-foreground)">(The Receiver)</text>
 
-          <rect x="465" y="130" width="230" height="40" rx="6" fill="var(--muted)" stroke="var(--border)" stroke-width="1" />
-          <text x="580" y="155" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">vncviewer (tigervnc)</text>
+          <rect x="465" y="130" width="230" height="36" rx="6" fill="var(--muted)" stroke="var(--border)" stroke-width="1" />
+          <text x="580" y="153" text-anchor="middle" font-size="11" font-weight="600" fill="var(--foreground)">~/.bash_profile (Smart Loop)</text>
 
-          <rect x="465" y="180" width="230" height="40" rx="6" fill="var(--muted)" stroke="var(--border)" stroke-width="1" />
-          <text x="580" y="205" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">cage (Wayland kiosk)</text>
+          <rect x="465" y="174" width="230" height="36" rx="6" fill="var(--muted)" stroke="var(--border)" stroke-width="1" />
+          <text x="580" y="197" text-anchor="middle" font-size="11" font-weight="600" fill="var(--foreground)">cage (Wayland kiosk)</text>
 
-          <rect x="465" y="230" width="230" height="40" rx="6" fill="var(--muted)" stroke="var(--border)" stroke-width="1" />
-          <text x="580" y="255" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">g_ether (USB Gadget)</text>
+          <rect x="465" y="218" width="230" height="36" rx="6" fill="var(--muted)" stroke="var(--border)" stroke-width="1" />
+          <text x="580" y="241" text-anchor="middle" font-size="11" font-weight="600" fill="var(--foreground)">vncviewer (tigervnc)</text>
+
+          <rect x="465" y="262" width="230" height="36" rx="6" fill="var(--muted)" stroke="var(--border)" stroke-width="1" />
+          <text x="580" y="285" text-anchor="middle" font-size="11" font-weight="600" fill="var(--foreground)">g_ether (USB Gadget)</text>
+
+          <rect x="465" y="306" width="230" height="28" rx="6" fill="oklch(from var(--primary) 0.9 0.05 h)" stroke="var(--border)" stroke-width="1" />
+          <text x="580" y="325" text-anchor="middle" font-size="10" font-weight="500" fill="var(--foreground)">&#9733; TCP port check (5900)</text>
 
           <!-- Monitor box -->
-          <rect x="760" y="140" width="120" height="100" rx="12" fill="var(--card)" stroke="var(--border)" stroke-width="2" />
-          <text x="820" y="180" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">&#128265;</text>
-          <text x="820" y="200" text-anchor="middle" font-size="11" fill="var(--muted-foreground)">Physical</text>
-          <text x="820" y="216" text-anchor="middle" font-size="11" fill="var(--muted-foreground)">Monitor</text>
+          <rect x="760" y="150" width="120" height="100" rx="12" fill="var(--card)" stroke="var(--border)" stroke-width="2" />
+          <text x="820" y="190" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">&#128265;</text>
+          <text x="820" y="210" text-anchor="middle" font-size="11" fill="var(--muted-foreground)">Physical</text>
+          <text x="820" y="226" text-anchor="middle" font-size="11" fill="var(--muted-foreground)">Monitor</text>
 
           <!-- Pi to Monitor -->
-          <line x1="720" y1="210" x2="755" y2="210" stroke="var(--primary)" stroke-width="2" marker-end="url(#arrow)" />
-          <text x="738" y="200" text-anchor="middle" font-size="9" fill="var(--muted-foreground)">HDMI</text>
+          <line x1="720" y1="240" x2="755" y2="240" stroke="var(--primary)" stroke-width="2" marker-end="url(#arrow)" />
+          <text x="738" y="230" text-anchor="middle" font-size="9" fill="var(--muted-foreground)">HDMI</text>
         </svg>
       </div>
       <div class="mt-4 grid sm:grid-cols-3 gap-3 text-xs" style="color:var(--muted-foreground);">
         <div class="flex items-start gap-2">
           <span class="w-2 h-2 rounded-full mt-0.5" style="background:var(--primary);flex-shrink:0;"></span>
-          <span><strong style="color:var(--foreground);">Data path:</strong> Compositor &rarr; VNC server &rarr; USB-C tunnel &rarr; VNC client &rarr; Wayland kiosk &rarr; HDMI display</span>
+          <span><strong style="color:var(--foreground);">Data path:</strong> Daemon detects Pi &rarr; creates HEADLESS output &rarr; wayvnc captures it &rarr; USB-C tunnel &rarr; vncviewer &rarr; cage &rarr; HDMI</span>
         </div>
         <div class="flex items-start gap-2">
           <span class="w-2 h-2 rounded-full mt-0.5" style="background:var(--muted-foreground);flex-shrink:0;"></span>
-          <span><strong style="color:var(--foreground);">Power:</strong> Host PC charges the Pi over the same USB-C cable (no extra PSU needed).</span>
+          <span><strong style="color:var(--foreground);">Smart triggers:</strong> Pi tests TCP port 5900 before launching cage. Host daemon pings 10.0.0.2 before starting wayvnc.</span>
         </div>
         <div class="flex items-start gap-2">
           <span class="w-2 h-2 rounded-full mt-0.5" style="background:var(--primary);flex-shrink:0;"></span>
-          <span><strong style="color:var(--foreground);">Network:</strong> Point-to-point <code>10.0.0.0/24</code> subnet. No router, no DHCP, no Wi-Fi.</span>
+          <span><strong style="color:var(--foreground);">Zero-touch cycle:</strong> Plug cable &rarr; everything auto-detects &rarr; display appears. Unplug &rarr; everything cleans up.</span>
         </div>
       </div>
     </section>
@@ -394,71 +391,46 @@
         <span class="step-number text-base">&#128230;</span>
         Software &amp; Dependencies
       </h2>
-      <p class="text-sm mb-6" style="color:var(--muted-foreground);">Install the appropriate VNC server on your <strong style="color:var(--foreground);">Host PC</strong> depending on your compositor, and the VNC client + kiosk on the <strong style="color:var(--foreground);">Raspberry Pi</strong>.</p>
-
       <div class="grid lg:grid-cols-2 gap-6">
-        <!-- Host PC table -->
-        <div class="card rounded-lg overflow-hidden">
-          <div class="px-4 py-3 font-semibold text-sm" style="background:var(--secondary);color:var(--secondary-foreground);border-bottom:1px solid var(--border);">&#128187; Host PC (Broadcaster)</div>
-          <div class="overflow-x-auto">
-            <table class="w-full text-sm">
-              <thead>
-                <tr style="border-bottom:1px solid var(--border);">
-                  <th class="text-left px-4 py-2 font-medium text-xs" style="color:var(--muted-foreground);">Compositor</th>
-                  <th class="text-left px-4 py-2 font-medium text-xs" style="color:var(--muted-foreground);">VNC Server</th>
-                  <th class="text-left px-4 py-2 font-medium text-xs" style="color:var(--muted-foreground);">Install</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr style="border-bottom:1px solid var(--border);">
-                  <td class="px-4 py-2.5 font-medium">Hyprland / Sway / Labwc <span class="text-xs font-normal" style="color:var(--muted-foreground);">(wlroots)</span></td>
-                  <td class="px-4 py-2.5"><code class="text-xs px-1 py-0.5 rounded" style="background:var(--muted);">wayvnc</code></td>
-                  <td class="px-4 py-2.5 text-xs" style="color:var(--muted-foreground);">Arch: <code class="px-1 py-0.5 rounded" style="background:var(--muted);">pacman -S wayvnc</code><br />Debian: <code class="px-1 py-0.5 rounded" style="background:var(--muted);">apt install wayvnc</code></td>
-                </tr>
-                <tr style="border-bottom:1px solid var(--border);">
-                  <td class="px-4 py-2.5 font-medium">GNOME / Mutter</td>
-                  <td class="px-4 py-2.5"><code class="text-xs px-1 py-0.5 rounded" style="background:var(--muted);">gnome-remote-desktop</code></td>
-                  <td class="px-4 py-2.5 text-xs" style="color:var(--muted-foreground);">Pre-installed. Enable via <em>Settings &rarr; Sharing &rarr; Remote Desktop</em>.</td>
-                </tr>
-                <tr>
-                  <td class="px-4 py-2.5 font-medium">KDE Plasma / KWin</td>
-                  <td class="px-4 py-2.5"><code class="text-xs px-1 py-0.5 rounded" style="background:var(--muted);">krfb</code></td>
-                  <td class="px-4 py-2.5 text-xs" style="color:var(--muted-foreground);">Arch: <code class="px-1 py-0.5 rounded" style="background:var(--muted);">pacman -S krfb</code></td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
+        <div class="card rounded-lg p-5">
+          <h3 class="font-semibold mb-3 flex items-center gap-2">&#128187; Host PC (Broadcaster)</h3>
+          <ul class="space-y-2 text-sm" style="color:var(--muted-foreground);">
+            <li class="flex items-start gap-2">
+              <span class="text-green-600 font-bold mt-0.5">&check;</span>
+              <span><code class="text-xs px-1 py-0.5 rounded" style="background:var(--muted);">networkmanager</code> — Universal network configuration</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-green-600 font-bold mt-0.5">&check;</span>
+              <span><code class="text-xs px-1 py-0.5 rounded" style="background:var(--muted);">wayvnc</code> — VNC server for wlroots compositors (Hyprland/Sway)</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-green-600 font-bold mt-0.5">&check;</span>
+              <span><code class="text-xs px-1 py-0.5 rounded" style="background:var(--muted);">hyprctl</code> — Ships with Hyprland; used by the daemon to create headless outputs</span>
+            </li>
+          </ul>
         </div>
-
-        <!-- Pi table -->
-        <div class="card rounded-lg overflow-hidden">
-          <div class="px-4 py-3 font-semibold text-sm" style="background:var(--secondary);color:var(--secondary-foreground);border-bottom:1px solid var(--border);">&#129302; Raspberry Pi (Receiver)</div>
-          <div class="overflow-x-auto">
-            <table class="w-full text-sm">
-              <thead>
-                <tr style="border-bottom:1px solid var(--border);">
-                  <th class="text-left px-4 py-2 font-medium text-xs" style="color:var(--muted-foreground);">Pi OS</th>
-                  <th class="text-left px-4 py-2 font-medium text-xs" style="color:var(--muted-foreground);">Install Command</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr style="border-bottom:1px solid var(--border);">
-                  <td class="px-4 py-2.5 font-medium">Manjaro ARM / Arch</td>
-                  <td class="px-4 py-2.5 text-xs"><code class="px-1 py-0.5 rounded" style="background:var(--muted);">pacman -S cage tigervnc xorg-xwayland</code></td>
-                </tr>
-                <tr>
-                  <td class="px-4 py-2.5 font-medium">Raspberry Pi OS / Debian</td>
-                  <td class="px-4 py-2.5 text-xs"><code class="px-1 py-0.5 rounded" style="background:var(--muted);">apt install cage tigervnc-viewer xwayland</code></td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
+        <div class="card rounded-lg p-5">
+          <h3 class="font-semibold mb-3 flex items-center gap-2">&#129302; Raspberry Pi (Receiver)</h3>
+          <ul class="space-y-2 text-sm" style="color:var(--muted-foreground);">
+            <li class="flex items-start gap-2">
+              <span class="text-green-600 font-bold mt-0.5">&check;</span>
+              <span><code class="text-xs px-1 py-0.5 rounded" style="background:var(--muted);">cage</code> — Lightweight Wayland kiosk compositor</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-green-600 font-bold mt-0.5">&check;</span>
+              <span><code class="text-xs px-1 py-0.5 rounded" style="background:var(--muted);">tigervnc</code> — VNC client (vncviewer)</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-green-600 font-bold mt-0.5">&check;</span>
+              <span><code class="text-xs px-1 py-0.5 rounded" style="background:var(--muted);">xorg-xwayland</code> — X11-to-Wayland translation layer</span>
+            </li>
+          </ul>
         </div>
       </div>
-
       <div class="mt-4 p-4 rounded-lg text-sm" style="background:var(--muted);color:var(--muted-foreground);border:1px solid var(--border);">
-        <strong style="color:var(--foreground);">Why cage?</strong>
-        <code class="text-xs px-1 py-0.5 rounded" style="background:var(--card);">cage</code> is a tiny Wayland compositor that runs a single fullscreen application — in this case, the VNC viewer. It has no desktop shell, no panel, and no window decorations, keeping latency to an absolute minimum. Compare this to running a full desktop environment on the Pi: cage uses an order of magnitude less RAM and CPU.
+        <strong style="color:var(--foreground);">Install commands quick reference:</strong>
+        &nbsp;<span class="text-xs">Arch: </span><code class="text-xs px-1 py-0.5 rounded" style="background:var(--card);">pacman -S wayvnc cage tigervnc xorg-xwayland</code>
+        &nbsp;&#183;&nbsp;<span class="text-xs">Debian: </span><code class="text-xs px-1 py-0.5 rounded" style="background:var(--card);">apt install wayvnc cage tigervnc-viewer xwayland</code>
       </div>
     </section>
 
@@ -471,30 +443,16 @@
           <p class="text-sm mt-1" style="color:var(--muted-foreground);">Configure the Pi's kernel to act as an Ethernet adapter, spoof a permanent MAC address, and force 1080p HDMI timings.</p>
         </div>
       </div>
-
       <div class="space-y-6">
-        <!-- Step 1.1 -->
         <div class="card rounded-lg p-5">
           <div class="flex items-center gap-2 mb-2">
             <span class="w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold" style="background:var(--primary);color:var(--primary-foreground);">1</span>
-            <h3 class="font-semibold">Access the boot partition</h3>
-          </div>
-          <p class="text-sm mb-3" style="color:var(--muted-foreground);">Either SSH into the Pi or plug the SD/microSD card into your PC. The boot partition is typically mounted at <code class="text-xs px-1 py-0.5 rounded" style="background:var(--muted);">/boot</code> or <code class="text-xs px-1 py-0.5 rounded" style="background:var(--muted);">/boot/firmware</code> on the Pi itself.</p>
-        </div>
-
-        <!-- Step 1.2 -->
-        <div class="card rounded-lg p-5">
-          <div class="flex items-center gap-2 mb-2">
-            <span class="w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold" style="background:var(--primary);color:var(--primary-foreground);">2</span>
             <h3 class="font-semibold">Force Hardware Timings</h3>
           </div>
           <p class="text-sm mb-3" style="color:var(--muted-foreground);">Open <code class="text-xs px-1 py-0.5 rounded" style="background:var(--muted);">/boot/config.txt</code> and ensure these lines are present or uncommented:</p>
           <div class="code-block">
             <button class="copy-btn" onclick="copyCode(this)">Copy</button>
-            <pre class="text-sm p-4 rounded-lg overflow-x-auto" style="background:var(--muted);border:1px solid var(--border);"><code><span style="color:var(--muted-foreground);"># Use Fake KMS to allow hardware overrides</span>
-dtoverlay=vc4-fkms-v3d
-
-<span style="color:var(--muted-foreground);"># Force standard HDMI signal and TV-standard 1080p 60Hz</span>
+            <pre class="text-sm p-4 rounded-lg overflow-x-auto" style="background:var(--muted);border:1px solid var(--border);"><code>dtoverlay=vc4-fkms-v3d
 hdmi_force_hotplug=1
 hdmi_drive=2
 hdmi_group=1
@@ -508,20 +466,18 @@ hdmi_mode=16</code></pre>
           <div class="detail-content">
             <div class="mt-2 p-4 rounded-lg text-sm" style="background:var(--muted);border:1px solid var(--border);color:var(--muted-foreground);">
               <ul class="space-y-2">
-                <li><strong style="color:var(--foreground);">vc4-fkms-v3d:</strong> Fake KMS (Kernel Mode Setting) allows you to override the video output while still keeping 3D acceleration. Without it, the Pi would try to auto-detect the monitor's EDID and might pick the wrong resolution.</li>
-                <li><strong style="color:var(--foreground);">hdmi_force_hotplug=1:</strong> Tells the GPU to always act like a monitor is connected, even if the EDID pin doesn't signal it. Essential because some monitors don't assert hotplug reliably during boot.</li>
-                <li><strong style="color:var(--foreground);">hdmi_drive=2:</strong> Forces HDMI mode (as opposed to DVI). This ensures audio capability and proper color range.</li>
-                <li><strong style="color:var(--foreground);">hdmi_group=1 &amp; hdmi_mode=16:</strong> Group 1 is the "CEA" (TV) standard. Mode 16 is 1080p @ 60Hz. Using explicit CEA timings guarantees the monitor receives a standards-compliant signal that any modern display will accept.</li>
+                <li><strong style="color:var(--foreground);">vc4-fkms-v3d:</strong> Fake KMS allows video output overrides while keeping 3D acceleration. Without it, the Pi would try to auto-detect via EDID and might pick the wrong resolution.</li>
+                <li><strong style="color:var(--foreground);">hdmi_force_hotplug=1:</strong> Always acts as if a monitor is connected, even if the EDID pin doesn't signal it.</li>
+                <li><strong style="color:var(--foreground);">hdmi_drive=2:</strong> Forces HDMI mode (vs DVI) for proper color range.</li>
+                <li><strong style="color:var(--foreground);">hdmi_group=1 &amp; hdmi_mode=16:</strong> CEA (TV) standard, 1080p @ 60Hz. Any modern display accepts these timings.</li>
               </ul>
               <p class="mt-2">Reference: <a href="https://www.raspberrypi.com/documentation/computers/config_txt.html" target="_blank" class="underline" style="color:var(--primary);">Raspberry Pi config.txt documentation</a></p>
             </div>
           </div>
         </div>
-
-        <!-- Step 1.3 -->
         <div class="card rounded-lg p-5">
           <div class="flex items-center gap-2 mb-2">
-            <span class="w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold" style="background:var(--primary);color:var(--primary-foreground);">3</span>
+            <span class="w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold" style="background:var(--primary);color:var(--primary-foreground);">2</span>
             <h3 class="font-semibold">Spoof the MAC Address</h3>
           </div>
           <p class="text-sm mb-3" style="color:var(--muted-foreground);">Open <code class="text-xs px-1 py-0.5 rounded" style="background:var(--muted);">/boot/cmdline.txt</code>. <strong style="color:var(--destructive);">Critical:</strong> This file must remain a single continuous line. Add a space at the very end and append:</p>
@@ -537,9 +493,9 @@ hdmi_mode=16</code></pre>
           <div class="detail-content">
             <div class="mt-2 p-4 rounded-lg text-sm" style="background:var(--muted);border:1px solid var(--border);color:var(--muted-foreground);">
               <ul class="space-y-2">
-                <li><strong style="color:var(--foreground);">modules-load=dwc2:</strong> Loads the <code>dwc2</code> kernel driver, which manages the Pi 4's USB-C port in dual-role (host/device) mode. This is what enables USB Gadget Mode.</li>
-                <li><strong style="color:var(--foreground);">g_ether:</strong> The USB Ethernet Gadget driver. It makes the Pi appear to the host PC as a USB Ethernet dongle (like a USB-to-Ethernet adapter).</li>
-                <li><strong style="color:var(--foreground);">host_addr / dev_addr:</strong> Spoofs the MAC addresses. <code>host_addr</code> is the MAC the Pi presents to the PC; <code>dev_addr</code> is the Pi's own side of the virtual link. Using known, fixed addresses lets NetworkManager on the Host PC reliably identify this specific device every time.</li>
+                <li><strong style="color:var(--foreground);">modules-load=dwc2:</strong> Loads the <code>dwc2</code> kernel driver — enables USB Gadget Mode on the Pi 4's USB-C port.</li>
+                <li><strong style="color:var(--foreground);">g_ether:</strong> USB Ethernet Gadget driver. Makes the Pi appear as a USB Ethernet dongle to the host.</li>
+                <li><strong style="color:var(--foreground);">host_addr / dev_addr:</strong> Fixed MAC addresses let NetworkManager reliably identify this specific device every time.</li>
               </ul>
               <p class="mt-2">Reference: <a href="https://www.kernel.org/doc/html/latest/usb/gadget_ether.html" target="_blank" class="underline" style="color:var(--primary);">Linux Kernel USB Ethernet Gadget docs</a></p>
             </div>
@@ -553,22 +509,20 @@ hdmi_mode=16</code></pre>
       <div class="flex items-start gap-4 mb-8">
         <span class="step-number">2</span>
         <div>
-          <h2 class="text-2xl font-bold">Raspberry Pi Automation</h2>
-          <p class="text-sm mt-1" style="color:var(--muted-foreground);">The Pi must log in autonomously and launch the VNC viewer in an infinite loop — no keyboard required.</p>
+          <h2 class="text-2xl font-bold">Raspberry Pi Automation (Smart Receiver)</h2>
+          <p class="text-sm mt-1" style="color:var(--muted-foreground);">The Pi logs in autonomously and silently scans the network for a video stream — no crashes when no keyboard is detected.</p>
         </div>
       </div>
-
       <div class="space-y-6">
         <div class="card rounded-lg p-5">
           <div class="flex items-center gap-2 mb-2">
             <span class="w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold" style="background:var(--primary);color:var(--primary-foreground);">1</span>
             <h3 class="font-semibold">Bypass the TTY1 Login Screen</h3>
           </div>
-          <p class="text-sm mb-3" style="color:var(--muted-foreground);">Create a <code class="text-xs px-1 py-0.5 rounded" style="background:var(--muted);">systemd</code> drop-in override so the Pi logs in automatically on the physical console:</p>
-          <div class="code-block">
+          <p class="text-sm mb-3" style="color:var(--muted-foreground);">Create a systemd drop-in override so the Pi logs in automatically on the physical console:</p>
+          <div class="code-block mb-3">
             <button class="copy-btn" onclick="copyCode(this)">Copy</button>
-            <pre class="text-sm p-4 rounded-lg overflow-x-auto" style="background:var(--muted);border:1px solid var(--border);"><code><span style="color:var(--muted-foreground);"># Run this on the Pi:</span>
-sudo systemctl edit getty@tty1</code></pre>
+            <pre class="text-sm p-4 rounded-lg overflow-x-auto" style="background:var(--muted);border:1px solid var(--border);"><code>sudo systemctl edit getty@tty1</code></pre>
           </div>
           <p class="text-sm mb-3" style="color:var(--muted-foreground);">Paste exactly this at the top of the file (replacing <code class="text-xs px-1 py-0.5 rounded" style="background:var(--muted);">YOUR_USERNAME</code>):</p>
           <div class="code-block">
@@ -579,52 +533,49 @@ ExecStart=-/sbin/agetty -o '-p -f -- \\u' --noclear --autologin YOUR_USERNAME %I
           </div>
           <div class="mt-3 detail-toggle" onclick="toggleDetail(this)">
             <span class="text-sm font-medium" style="color:var(--primary);">
-              <span class="detail-arrow">&#9654;</span> Why a drop-in instead of editing the unit directly?
+              <span class="detail-arrow">&#9654;</span> Why a drop-in?
             </span>
           </div>
           <div class="detail-content">
             <div class="mt-2 p-4 rounded-lg text-sm" style="background:var(--muted);border:1px solid var(--border);color:var(--muted-foreground);">
-              <p><code>systemctl edit</code> creates a drop-in file in <code>/etc/systemd/system/getty@tty1.service.d/</code> rather than modifying the vendor unit in <code>/lib/systemd</code>. This means:</p>
-              <ul class="mt-2 space-y-1">
-                <li>&bull; Your changes survive package updates to systemd.</li>
-                <li>&bull; The override only affects <code>tty1</code> (the physical HDMI console), not SSH sessions.</li>
-                <li>&bull; The <code>ExecStart=</code> (empty) clears the default getty command, and the following <code>ExecStart=</code> replaces it with the autologin variant.</li>
-              </ul>
+              <p><code>systemctl edit</code> creates a drop-in in <code>/etc/systemd/system/getty@tty1.service.d/</code>, leaving the vendor unit untouched. Changes survive systemd updates, and the override only affects the physical console (tty1), not SSH sessions.</p>
             </div>
           </div>
         </div>
-
         <div class="card rounded-lg p-5">
           <div class="flex items-center gap-2 mb-2">
             <span class="w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold" style="background:var(--primary);color:var(--primary-foreground);">2</span>
-            <h3 class="font-semibold">Create the Infinite Kiosk Loop</h3>
+            <h3 class="font-semibold">Create the Smart Kiosk Loop</h3>
           </div>
           <p class="text-sm mb-3" style="color:var(--muted-foreground);">Add this to the bottom of <code class="text-xs px-1 py-0.5 rounded" style="background:var(--muted);">~/.bash_profile</code> or <code class="text-xs px-1 py-0.5 rounded" style="background:var(--muted);">~/.profile</code>:</p>
           <div class="code-block">
             <button class="copy-btn" onclick="copyCode(this)">Copy</button>
-            <pre class="text-sm p-4 rounded-lg overflow-x-auto" style="background:var(--muted);border:1px solid var(--border);"><code><span style="color:var(--muted-foreground);"># Only execute on the physical monitor, never over SSH</span>
-<span style="color:var(--muted-foreground);"># [[ -z $DISPLAY ]] ensures we're not already in a display session</span>
-<span style="color:var(--muted-foreground);"># $(tty) == /dev/tty1 ensures we're on the local console, not SSH</span>
+            <pre class="text-sm p-4 rounded-lg overflow-x-auto" style="background:var(--muted);border:1px solid var(--border);"><code><span style="color:var(--muted-foreground);"># Only run on the physical monitor (TTY1), not over SSH</span>
 if [[ -z $DISPLAY && $(tty) == /dev/tty1 ]]; then
     clear
-    <span style="color:var(--muted-foreground);"># Infinite loop: if the VNC connection drops, wait 3 seconds and retry</span>
+    <span style="color:var(--muted-foreground);"># Prevent Wayland panic when no keyboard is attached</span>
+    export WLR_LIBINPUT_NO_DEVICES=1
+
     while true; do
-        cage -- vncviewer -FullScreen 10.0.0.1
+        <span style="color:var(--muted-foreground);"># Silently test if the Host PC is broadcasting on port 5900</span>
+        if (timeout 1 bash -c '</dev/tcp/10.0.0.1/5900') 2>/dev/null; then
+            cage -- vncviewer -FullScreen 10.0.0.1
+        fi
         sleep 3
     done
 fi</code></pre>
           </div>
           <div class="mt-3 detail-toggle" onclick="toggleDetail(this)">
             <span class="text-sm font-medium" style="color:var(--primary);">
-              <span class="detail-arrow">&#9654;</span> How does this work?
+              <span class="detail-arrow">&#9654;</span> What changed vs a naive loop?
             </span>
           </div>
           <div class="detail-content">
             <div class="mt-2 p-4 rounded-lg text-sm" style="background:var(--muted);border:1px solid var(--border);color:var(--muted-foreground);">
               <ul class="space-y-2">
-                <li><strong style="color:var(--foreground);">cage:</strong> A minimal Wayland compositor that runs exactly one fullscreen client. Think of it as a "kiosk mode" for Wayland. It manages the display, input, and tells the GPU to show only the VNC viewer.</li>
-                <li><strong style="color:var(--foreground);">vncviewer -FullScreen 10.0.0.1:</strong> Connects to <code>10.0.0.1</code> (the host PC) in fullscreen mode. <code>tigervnc</code>'s viewer is chosen because it's lightweight, supports fullscreen, and works well under cage.</li>
-                <li><strong style="color:var(--foreground);">Infinite loop + sleep 3:</strong> If the cable is unplugged or the host VNC server stops, the viewer exits immediately. After a 3-second breather (to avoid busy-looping), it tries again. This makes the Pi fully autonomous — plug the cable in and the display appears, unplug it and it patiently waits.</li>
+                <li><strong style="color:var(--foreground);">WLR_LIBINPUT_NO_DEVICES=1:</strong> Wayland compositors like cage panic if no input devices (keyboard/mouse) are detected. This environment variable tells the compositor to proceed anyway — essential since the Pi runs without peripherals.</li>
+                <li><strong style="color:var(--foreground);">TCP port check:</strong> Instead of blindly connecting (and showing error popups), the script uses <code>/dev/tcp</code> to test if wayvnc is actually listening on the host. If port 5900 isn't open, it sleeps and retries silently. No error messages, no flashing screens.</li>
+                <li><strong style="color:var(--foreground);">Self-healing:</strong> When the cable is unplugged, the VNC viewer exits, and the loop goes back to waiting. When reconnected and the host daemon starts broadcasting, the port check passes and the display reappears within seconds.</li>
               </ul>
             </div>
           </div>
@@ -638,18 +589,13 @@ fi</code></pre>
         <span class="step-number">3</span>
         <div>
           <h2 class="text-2xl font-bold">Host PC Network Lock</h2>
-          <p class="text-sm mt-1" style="color:var(--muted-foreground);">Configure NetworkManager to recognise the spoofed MAC address and assign a static IP on the point-to-point link.</p>
+          <p class="text-sm mt-1" style="color:var(--muted-foreground);">Configure NetworkManager to detect the Pi's spoofed MAC address and instantly assign the <code>10.0.0.1</code> gateway.</p>
         </div>
       </div>
-
       <div class="card rounded-lg p-5 mb-4">
-        <p class="text-sm mb-3" style="color:var(--muted-foreground);">Clear any old profiles that might conflict, then create a new one locked to the Pi's MAC:</p>
         <div class="code-block mb-4">
           <button class="copy-btn" onclick="copyCode(this)">Copy</button>
-          <pre class="text-sm p-4 rounded-lg overflow-x-auto" style="background:var(--muted);border:1px solid var(--border);"><code><span style="color:var(--muted-foreground);"># Remove any previous profile (ignore error if none exists)</span>
-nmcli connection delete Pi-Dongle
-
-<span style="color:var(--muted-foreground);"># Create a static profile that auto-connects to any ethernet interface</span>
+          <pre class="text-sm p-4 rounded-lg overflow-x-auto" style="background:var(--muted);border:1px solid var(--border);"><code><span style="color:var(--muted-foreground);"># Create a static profile that auto-connects to any ethernet interface</span>
 nmcli connection add type ethernet ifname "*" connection.id "Pi-Dongle" \
   ipv4.method manual ipv4.addresses 10.0.0.1/24 connection.autoconnect yes
 
@@ -658,15 +604,15 @@ nmcli connection modify "Pi-Dongle" ethernet.mac-address "02:11:22:33:44:55"</co
         </div>
         <div class="detail-toggle" onclick="toggleDetail(this)">
           <span class="text-sm font-medium" style="color:var(--primary);">
-            <span class="detail-arrow">&#9654;</span> Understanding the configuration
+            <span class="detail-arrow">&#9654;</span> How the MAC lock works
           </span>
         </div>
         <div class="detail-content">
           <div class="mt-2 p-4 rounded-lg text-sm" style="background:var(--muted);border:1px solid var(--border);color:var(--muted-foreground);">
             <ul class="space-y-2">
-              <li><strong style="color:var(--foreground);">ifname "*":</strong> Wildcard — matches any ethernet interface. Since the Pi appears as a USB Ethernet device (e.g., <code>enp0s20f0u1</code>), the interface name will vary depending on your kernel. Using <code>*</code> avoids guessing.</li>
-              <li><strong style="color:var(--foreground);">10.0.0.1/24:</strong> The Pi is configured to connect to <code>10.0.0.1</code>, so this must be the host's IP. The /24 gives us 254 possible addresses but we only use two: <code>.1</code> (host) and <code>.2</code> (Pi is auto-assigned by NetworkManager's link-local or you can set it explicitly).</li>
-              <li><strong style="color:var(--foreground);">ethernet.mac-address:</strong> This is the magic that makes it plug-and-play. When the Pi's USB Ethernet adapter appears with MAC <code>02:11:22:33:44:55</code>, NetworkManager immediately matches it to the "Pi-Dongle" profile and configures the IP. No manual steps required.</li>
+              <li><strong style="color:var(--foreground);">ifname "*":</strong> Wildcard matches any ethernet interface. The Pi appears as a USB Ethernet device with an unpredictable kernel name — using <code>*</code> avoids guessing.</li>
+              <li><strong style="color:var(--foreground);">10.0.0.1/24:</strong> The host gets <code>.1</code>. The Pi gets <code>.2</code> via link-local.</li>
+              <li><strong style="color:var(--foreground);">ethernet.mac-address:</strong> When the Pi's USB Ethernet adapter appears with MAC <code>02:11:22:33:44:55</code>, NetworkManager instantly matches the "Pi-Dongle" profile and configures the IP — no manual steps required.</li>
             </ul>
           </div>
         </div>
@@ -678,98 +624,88 @@ nmcli connection modify "Pi-Dongle" ethernet.mac-address "02:11:22:33:44:55"</co
       <div class="flex items-start gap-4 mb-8">
         <span class="step-number">4</span>
         <div>
-          <h2 class="text-2xl font-bold">Host PC Compositor Integration</h2>
-          <p class="text-sm mt-1" style="color:var(--muted-foreground);">Configure your desktop to create a virtual monitor and bind a hotkey to toggle the VNC server. Choose your compositor below.</p>
+          <h2 class="text-2xl font-bold">Host PC Daemon (Hyprland)</h2>
+          <p class="text-sm mt-1" style="color:var(--muted-foreground);">Instead of a keyboard shortcut, a background daemon dynamically provisions monitors and launches the stream automatically.</p>
         </div>
       </div>
 
-      <!-- Tabs -->
-      <div class="flex flex-wrap mb-4" role="tablist">
-        <button class="tab-btn active" role="tab" aria-selected="true" onclick="switchTab(this, 'tab-hyprland')">Hyprland</button>
-        <button class="tab-btn" role="tab" aria-selected="false" onclick="switchTab(this, 'tab-sway')">Sway</button>
-        <button class="tab-btn" role="tab" aria-selected="false" onclick="switchTab(this, 'tab-gnome')">GNOME</button>
-        <button class="tab-btn" role="tab" aria-selected="false" onclick="switchTab(this, 'tab-kde')">KDE</button>
-      </div>
+      <div class="space-y-4">
+        <div class="card rounded-lg p-5">
+          <div class="flex items-center gap-2 mb-2">
+            <span class="w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold" style="background:var(--primary);color:var(--primary-foreground);">1</span>
+            <h3 class="font-semibold">Create the daemon script</h3>
+          </div>
+          <p class="text-sm mb-3" style="color:var(--muted-foreground);">Save this as <code class="text-xs px-1 py-0.5 rounded" style="background:var(--muted);">~/.config/hyprland/sidepi-auto.sh</code>:</p>
+          <div class="code-block">
+            <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+            <pre class="text-sm p-4 rounded-lg overflow-x-auto" style="background:var(--muted);border:1px solid var(--border);"><code><span style="color:var(--muted-foreground);">#!/bin/bash</span>
+IS_CONNECTED=0
 
-      <!-- Hyprland -->
-      <div id="tab-hyprland" class="tab-pane active card rounded-lg p-5">
-        <h3 class="font-semibold mb-1">Hyprland (wlroots)</h3>
-        <p class="text-sm mb-3" style="color:var(--muted-foreground);">Add these lines to <code class="text-xs px-1 py-0.5 rounded" style="background:var(--muted);">~/.config/hypr/hyprland.conf</code>:</p>
-        <div class="code-block">
-          <button class="copy-btn" onclick="copyCode(this)">Copy</button>
-          <pre class="text-sm p-4 rounded-lg overflow-x-auto" style="background:var(--muted);border:1px solid var(--border);"><code><span style="color:var(--muted-foreground);"># Define the virtual monitor layout</span>
-<span style="color:var(--muted-foreground);"># HEADLESS-2 creates a virtual output at 1920x1080@60Hz,</span>
-<span style="color:var(--muted-foreground);"># positioned to the right of your primary display ("auto")</span>
-monitor = HEADLESS-2, 1920x1080@60, auto, 1
+while true; do
+    <span style="color:var(--muted-foreground);"># Ping the Pi to verify it has fully booted and connected</span>
+    if ping -c 1 -W 1 10.0.0.2 &> /dev/null; then
+        if [ $IS_CONNECTED -eq 0 ]; then
+            IS_CONNECTED=1
 
-<span style="color:var(--muted-foreground);"># Toggle VNC server: Super + Shift + V</span>
-<span style="color:var(--muted-foreground);"># First press kills any running wayvnc, second press starts it.</span>
-<span style="color:var(--muted-foreground);"># -o HEADLESS-2 tells wayvnc to only capture the virtual monitor.</span>
-bind = SUPER SHIFT, V, exec, pkill wayvnc || wayvnc -o HEADLESS-2 10.0.0.1</code></pre>
-        </div>
-        <div class="mt-3 detail-toggle" onclick="toggleDetail(this)">
-          <span class="text-sm font-medium" style="color:var(--primary);">
-            <span class="detail-arrow">&#9654;</span> Why HEADLESS-2?
-          </span>
-        </div>
-        <div class="detail-content">
-          <div class="mt-2 p-4 rounded-lg text-sm" style="background:var(--muted);border:1px solid var(--border);color:var(--muted-foreground);">
-            <p>Hyprland creates <code>HEADLESS-1</code> by default for internal use. <code>HEADLESS-2</code> is the first available user-defined headless output. Using a headless output means the virtual monitor exists in the compositor's layout but has no physical connector — it's purely a framebuffer that wayvnc can capture. This avoids needing a "dummy plug" or HDMI emulator.</p>
-            <p class="mt-2">The <code>pkill wayvnc || wayvnc ...</code> pattern acts as a toggle: if wayvnc is running, it kills it (disconnecting the Pi); if it's not running, it starts it (connecting the Pi).</p>
+            <span style="color:var(--muted-foreground);"># Check for existing headless monitor or create one dynamically</span>
+            HEADLESS_NAME=$(hyprctl monitors all | grep "Monitor HEADLESS" | awk '{print $2}' | sort -V | tail -n 1)
+
+            if [ -z "$HEADLESS_NAME" ]; then
+                hyprctl output create headless
+                sleep 1
+                HEADLESS_NAME=$(hyprctl monitors all | grep "Monitor HEADLESS" | awk '{print $2}' | sort -V | tail -n 1)
+            fi
+
+            <span style="color:var(--muted-foreground);"># Launch WayVNC on the dynamic output</span>
+            pkill wayvnc
+            if [ -n "$HEADLESS_NAME" ]; then
+                wayvnc -o "$HEADLESS_NAME" 10.0.0.1 &
+            fi
+        fi
+    else
+        <span style="color:var(--muted-foreground);"># Cleanup if the Pi is unplugged</span>
+        if [ $IS_CONNECTED -eq 1 ]; then
+            IS_CONNECTED=0
+            pkill wayvnc
+        fi
+    fi
+    sleep 2
+done</code></pre>
           </div>
         </div>
-      </div>
 
-      <!-- Sway -->
-      <div id="tab-sway" class="tab-pane card rounded-lg p-5">
-        <h3 class="font-semibold mb-1">Sway (wlroots)</h3>
-        <p class="text-sm mb-3" style="color:var(--muted-foreground);">Add these lines to <code class="text-xs px-1 py-0.5 rounded" style="background:var(--muted);">~/.config/sway/config</code>:</p>
-        <div class="code-block">
-          <button class="copy-btn" onclick="copyCode(this)">Copy</button>
-          <pre class="text-sm p-4 rounded-lg overflow-x-auto" style="background:var(--muted);border:1px solid var(--border);"><code><span style="color:var(--muted-foreground);"># Create a virtual output at 1920x1080, positioned right of primary</span>
-output HEADLESS-1 resolution 1920x1080 position 1920,0
-
-<span style="color:var(--muted-foreground);"># Toggle VNC server: Mod4 (Super) + Shift + V</span>
-bindsym Mod4+Shift+v exec pkill wayvnc || wayvnc -o HEADLESS-1 10.0.0.1</code></pre>
-        </div>
-        <div class="mt-3 detail-toggle" onclick="toggleDetail(this)">
-          <span class="text-sm font-medium" style="color:var(--primary);">
-            <span class="detail-arrow">&#9654;</span> Sway vs Hyprland differences
-          </span>
-        </div>
-        <div class="detail-content">
-          <div class="mt-2 p-4 rounded-lg text-sm" style="background:var(--muted);border:1px solid var(--border);color:var(--muted-foreground);">
-            <p>Sway uses <code>output HEADLESS-1</code> (Hyprland uses <code>HEADLESS-2</code>), and the keybind syntax uses <code>bindsym</code> instead of <code>bind</code>. The position <code>1920,0</code> places it directly to the right of a 1920×1080 primary monitor. Adjust this if your primary monitor has a different resolution.</p>
+        <div class="card rounded-lg p-5">
+          <div class="flex items-center gap-2 mb-2">
+            <span class="w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold" style="background:var(--primary);color:var(--primary-foreground);">2</span>
+            <h3 class="font-semibold">Make it executable</h3>
+          </div>
+          <div class="code-block">
+            <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+            <pre class="text-sm p-4 rounded-lg overflow-x-auto" style="background:var(--muted);border:1px solid var(--border);"><code>chmod +x ~/.config/hyprland/sidepi-auto.sh</code></pre>
           </div>
         </div>
-      </div>
 
-      <!-- GNOME -->
-      <div id="tab-gnome" class="tab-pane card rounded-lg p-5">
-        <h3 class="font-semibold mb-1">GNOME / Mutter</h3>
-        <p class="text-sm mb-3" style="color:var(--muted-foreground);">GNOME does not support arbitrary headless outputs as easily as wlroots compositors. Use the built-in Remote Desktop feature instead:</p>
-        <ol class="list-decimal list-inside space-y-2 text-sm" style="color:var(--muted-foreground);">
-          <li>Open <strong style="color:var(--foreground);">Settings → Sharing → Remote Desktop</strong>.</li>
-          <li>Enable <strong style="color:var(--foreground);">Remote Desktop</strong> and set a username/password.</li>
-          <li>The Pi connects to <code class="text-xs px-1 py-0.5 rounded" style="background:var(--muted);">10.0.0.1</code> using these credentials.</li>
-        </ol>
-        <p class="text-sm mt-3" style="color:var(--muted-foreground);">Note: GNOME's Remote Desktop captures the <em>entire</em> desktop, not a specific headless output. This means your primary monitor contents will be duplicated on the Pi display.</p>
-      </div>
+        <div class="card rounded-lg p-5">
+          <div class="flex items-center gap-2 mb-2">
+            <span class="w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold" style="background:var(--primary);color:var(--primary-foreground);">3</span>
+            <h3 class="font-semibold">Register it with Hyprland</h3>
+          </div>
+          <p class="text-sm mb-3" style="color:var(--muted-foreground);">Add this line to <code class="text-xs px-1 py-0.5 rounded" style="background:var(--muted);">~/.config/hypr/hyprland.conf</code>:</p>
+          <div class="code-block">
+            <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+            <pre class="text-sm p-4 rounded-lg overflow-x-auto" style="background:var(--muted);border:1px solid var(--border);"><code>exec-once = ~/.config/hyprland/sidepi-auto.sh</code></pre>
+          </div>
+        </div>
 
-      <!-- KDE -->
-      <div id="tab-kde" class="tab-pane card rounded-lg p-5">
-        <h3 class="font-semibold mb-1">KDE Plasma / KWin</h3>
-        <p class="text-sm mb-3" style="color:var(--muted-foreground);">KDE also lacks native headless output support. Use the built-in Desktop Sharing:</p>
-        <ol class="list-decimal list-inside space-y-2 text-sm" style="color:var(--muted-foreground);">
-          <li>Launch <strong style="color:var(--foreground);">krfb</strong> (KDE Remote Desktop Sharing).</li>
-          <li>Configure an access password when prompted.</li>
-          <li>The Pi connects to <code class="text-xs px-1 py-0.5 rounded" style="background:var(--muted);">10.0.0.1</code> with the password.</li>
-        </ol>
-        <p class="text-sm mt-3" style="color:var(--muted-foreground);">Like GNOME, KDE shares the full desktop. For a true extended-desktop experience, Hyprland or Sway are strongly recommended.</p>
-      </div>
-
-      <div class="mt-4 p-4 rounded-lg text-sm" style="background:var(--muted);border:1px solid var(--border);color:var(--muted-foreground);">
-        <strong style="color:var(--foreground);">Why a toggle (pkill || start)?</strong> The <code>pkill wayvnc || wayvnc ...</code> pattern gives you a single hotkey to both connect and disconnect the secondary display. When you're done using the Pi monitor, hit the same shortcut and the stream stops — freeing GPU resources and reducing power draw.
+        <div class="mt-4 p-4 rounded-lg text-sm" style="background:var(--muted);border:1px solid var(--border);color:var(--muted-foreground);">
+          <strong style="color:var(--foreground);">How the daemon works:</strong>
+          <ol class="mt-2 space-y-1 list-decimal list-inside">
+            <li>Every 2 seconds, pings <code>10.0.0.2</code> (the Pi).</li>
+            <li>When the Pi responds, it checks if a HEADLESS monitor exists. If not, it creates one via <code>hyprctl output create headless</code>.</li>
+            <li>Launches <code>wayvnc</code> targeting that dynamic headless output.</li>
+            <li>When the Pi disappears (cable unplugged), it kills wayvnc and resets — no stale processes left behind.</li>
+          </ol>
+        </div>
       </div>
     </section>
 
@@ -785,36 +721,29 @@ bindsym Mod4+Shift+v exec pkill wayvnc || wayvnc -o HEADLESS-1 10.0.0.1</code></
           <div class="flex items-start gap-4">
             <span class="w-10 h-10 rounded-full flex items-center justify-center text-sm font-bold relative z-10" style="background:var(--primary);color:var(--primary-foreground);">1</span>
             <div>
-              <h3 class="font-semibold">Connect the Pi to your PC</h3>
-              <p class="text-sm mt-1" style="color:var(--muted-foreground);">Plug the USB-C cable from the Pi's USB-C port into your host PC. The Pi powers on automatically (powered over USB-C).</p>
+              <h3 class="font-semibold">Plug the Pi into your PC</h3>
+              <p class="text-sm mt-1" style="color:var(--muted-foreground);">Connect the USB-C cable from the Pi to your host PC. The Pi powers on automatically over USB-C and begins booting.</p>
             </div>
           </div>
           <div class="flex items-start gap-4">
             <span class="w-10 h-10 rounded-full flex items-center justify-center text-sm font-bold relative z-10" style="background:var(--primary);color:var(--primary-foreground);">2</span>
             <div>
-              <h3 class="font-semibold">Wait ~15 seconds</h3>
-              <p class="text-sm mt-1" style="color:var(--muted-foreground);">The Pi boots. NetworkManager on your host PC detects MAC <code>02:11:22:33:44:55</code> and applies the "Pi-Dongle" profile, assigning <code>10.0.0.1/24</code>. The Pi's <code>g_ether</code> interface gets <code>10.0.0.2</code> via link-local.</p>
+              <h3 class="font-semibold">Wait ~20 seconds</h3>
+              <p class="text-sm mt-1" style="color:var(--muted-foreground);">NetworkManager detects MAC <code>02:11:22:33:44:55</code> and configures the "Pi-Dongle" profile. The Pi boots, autologin triggers the smart loop, and the TCP port check begins polling <code>10.0.0.1:5900</code>.</p>
             </div>
           </div>
           <div class="flex items-start gap-4">
             <span class="w-10 h-10 rounded-full flex items-center justify-center text-sm font-bold relative z-10" style="background:var(--primary);color:var(--primary-foreground);">3</span>
             <div>
-              <h3 class="font-semibold">Pi starts the VNC loop</h3>
-              <p class="text-sm mt-1" style="color:var(--muted-foreground);">Autologin triggers <code>~/.bash_profile</code>, which launches cage → vncviewer. The viewer connects to <code>10.0.0.1:5900</code> but the host isn't listening yet — the loop retries every 3 seconds.</p>
+              <h3 class="font-semibold">Everything connects automatically</h3>
+              <p class="text-sm mt-1" style="color:var(--muted-foreground);">The daemon on the host pings <code>10.0.0.2</code>, detects the Pi is alive, creates a HEADLESS monitor via <code>hyprctl</code>, and launches <code>wayvnc</code>. The Pi's port check succeeds, cage starts, and vncviewer connects to the stream. <strong style="color:var(--foreground);">Your screen expands automatically.</strong></p>
             </div>
           </div>
           <div class="flex items-start gap-4">
             <span class="w-10 h-10 rounded-full flex items-center justify-center text-sm font-bold relative z-10" style="background:var(--primary);color:var(--primary-foreground);">4</span>
             <div>
-              <h3 class="font-semibold">Press the toggle shortcut</h3>
-              <p class="text-sm mt-1" style="color:var(--muted-foreground);">Hit <kbd class="px-1.5 py-0.5 rounded text-xs font-semibold" style="background:var(--secondary);color:var(--secondary-foreground);border:1px solid var(--border);">Super</kbd> + <kbd class="px-1.5 py-0.5 rounded text-xs font-semibold" style="background:var(--secondary);color:var(--secondary-foreground);border:1px solid var(--border);">Shift</kbd> + <kbd class="px-1.5 py-0.5 rounded text-xs font-semibold" style="background:var(--secondary);color:var(--secondary-foreground);border:1px solid var(--border);">V</kbd>. This launches <code>wayvnc</code>, which begins streaming the headless monitor's framebuffer to <code>10.0.0.1:5900</code>.</p>
-            </div>
-          </div>
-          <div class="flex items-start gap-4">
-            <span class="w-10 h-10 rounded-full flex items-center justify-center text-sm font-bold relative z-10" style="background:var(--primary);color:var(--primary-foreground);">5</span>
-            <div>
-              <h3 class="font-semibold">Your screen springs to life</h3>
-              <p class="text-sm mt-1" style="color:var(--muted-foreground);">VNC handshake completes. The Pi's physical monitor now displays your host PC's secondary virtual desktop. Move windows to the right — they appear on the Pi's screen.</p>
+              <h3 class="font-semibold">Unplug to disconnect</h3>
+              <p class="text-sm mt-1" style="color:var(--muted-foreground);">Remove the USB-C cable. The daemon detects the Pi is gone, kills wayvnc, and cleans up. The Pi's viewer exits, and the loop goes back to waiting. No stale processes, no manual cleanup.</p>
             </div>
           </div>
         </div>
@@ -827,33 +756,29 @@ bindsym Mod4+Shift+v exec pkill wayvnc || wayvnc -o HEADLESS-1 10.0.0.1</code></
         <span class="step-number text-base">&#9881;</span>
         How It Works — Deep Dive
       </h2>
-
       <div class="space-y-4">
         <div class="card rounded-lg p-5">
           <h3 class="font-semibold mb-2">1. USB Gadget Mode — The Core Trick</h3>
           <p class="text-sm leading-relaxed" style="color:var(--muted-foreground);">
-            The Raspberry Pi 4's USB-C port is <em>dual-role</em>: it can act as a host (connecting peripherals like keyboards) or as a device (acting like a peripheral itself). By loading the <code>dwc2</code> driver and the <code>g_ether</code> gadget, the Pi tells the kernel to present itself as a USB Ethernet adapter when plugged into a PC. From the host's perspective, it's as if you plugged in a USB-to-Ethernet dongle — NetworkManager sees a new network interface appear and configures it automatically.
+            The Raspberry Pi 4's USB-C port is dual-role: it can act as a host or a device. By loading <code>dwc2</code> and <code>g_ether</code>, the Pi tells the kernel to present itself as a USB Ethernet adapter when plugged into a PC. From the host's perspective, it's exactly like plugging in a USB-to-Ethernet dongle — NetworkManager sees a new interface and configures it automatically.
           </p>
         </div>
-
         <div class="card rounded-lg p-5">
-          <h3 class="font-semibold mb-2">2. Point-to-Point Networking</h3>
+          <h3 class="font-semibold mb-2">2. The Host Daemon — Zero-Touch Logic</h3>
           <p class="text-sm leading-relaxed" style="color:var(--muted-foreground);">
-            Because the USB gadget creates a virtual Ethernet link, the two machines can communicate directly with no router, switch, or DHCP server. The host is statically configured to <code>10.0.0.1/24</code>. The Pi picks up <code>10.0.0.2</code> via IPv4 link-local (or you can assign it statically). The /24 netmask means both addresses see each other as directly connected — no routing needed. This gives sub-millisecond latency between the compositor's framebuffer and the Pi's display.
+            <code>sidepi-auto.sh</code> runs as a background loop, polling the Pi via ping. On first detection, it uses <code>hyprctl output create headless</code> to dynamically add a virtual monitor to Hyprland's layout. This is superior to a static <code>monitor = HEADLESS-2,...</code> line in the config because it only creates the output when needed — no wasted GPU composition on a framebuffer nobody is capturing.
           </p>
         </div>
-
         <div class="card rounded-lg p-5">
-          <h3 class="font-semibold mb-2">3. Wayland VNC Loop</h3>
+          <h3 class="font-semibold mb-2">3. Smart Receiver — No Ugly Errors</h3>
           <p class="text-sm leading-relaxed" style="color:var(--muted-foreground);">
-            A traditional VNC setup involves a server broadcasting an entire desktop over TCP/IP and a client rendering it — usually with significant latency. SidePi optimises this by: (a) using <code>wayvnc</code> with the <code>-o HEADLESS-N</code> flag to capture only the <em>virtual</em> monitor's framebuffer (no encoding wasted on your primary display), (b) running <code>tigervnc</code>'s viewer on the Pi under <code>cage</code>, which strips out all compositor overhead, and (c) using a direct cable link with no router hops. The result: refresh rates close to a physical monitor, typically 30–60 fps depending on content complexity.
+            The Pi's bash loop uses two safeguards: <code>WLR_LIBINPUT_NO_DEVICES=1</code> prevents cage from crashing when no keyboard is plugged in, and the <code>/dev/tcp</code> port check ensures vncviewer only launches when the host is actually broadcasting. Together these eliminate the ugly "Connection refused" popups that would otherwise flash on the external monitor while the host is still booting.
           </p>
         </div>
-
         <div class="card rounded-lg p-5">
-          <h3 class="font-semibold mb-2">4. Autonomous Recovery</h3>
+          <h3 class="font-semibold mb-2">4. Point-to-Point Networking</h3>
           <p class="text-sm leading-relaxed" style="color:var(--muted-foreground);">
-            The infinite <code>while true; do cage -- vncviewer ...; sleep 3; done</code> loop means the Pi is self-healing. If the USB cable is unplugged, the VNC viewer detects the connection loss and exits. After 3 seconds, cage restarts the viewer, which blocks until <code>10.0.0.1:5900</code> is reachable again. When you reconnect the cable and toggle the VNC server, the viewer connects within seconds — no SSH, no reboot, no manual restart.
+            The USB gadget creates a direct virtual Ethernet link. The host is statically configured to <code>10.0.0.1/24</code>; the Pi picks up <code>10.0.0.2</code> via IPv4 link-local. No router, no DHCP, no Wi-Fi. The /24 netmask puts both addresses on the same link, giving sub-millisecond latency between the compositor's framebuffer and the Pi's display.
           </p>
         </div>
       </div>
@@ -868,11 +793,15 @@ bindsym Mod4+Shift+v exec pkill wayvnc || wayvnc -o HEADLESS-1 10.0.0.1</code></
       <div class="grid sm:grid-cols-2 gap-4">
         <a href="https://www.raspberrypi.com/documentation/computers/config_txt.html" target="_blank" class="card rounded-lg p-4 card-hover transition-all block">
           <h3 class="font-semibold text-sm mb-1">Raspberry Pi config.txt</h3>
-          <p class="text-xs" style="color:var(--muted-foreground);">Official documentation for the Pi's boot configuration file — all HDMI timing options explained.</p>
+          <p class="text-xs" style="color:var(--muted-foreground);">Official documentation for the Pi's boot configuration — all HDMI timing options explained.</p>
         </a>
         <a href="https://www.kernel.org/doc/html/latest/usb/gadget_ether.html" target="_blank" class="card rounded-lg p-4 card-hover transition-all block">
           <h3 class="font-semibold text-sm mb-1">Linux USB Ethernet Gadget</h3>
           <p class="text-xs" style="color:var(--muted-foreground);">Kernel documentation for the g_ether driver and USB gadget mode configuration.</p>
+        </a>
+        <a href="https://wiki.hyprland.org/Configuring/Monitors/#creating-headless-outputs" target="_blank" class="card rounded-lg p-4 card-hover transition-all block">
+          <h3 class="font-semibold text-sm mb-1">Hyprland Headless Outputs</h3>
+          <p class="text-xs" style="color:var(--muted-foreground);">How to create virtual monitors dynamically with <code>hyprctl output create headless</code>.</p>
         </a>
         <a href="https://man.archlinux.org/man/wayvnc.1" target="_blank" class="card rounded-lg p-4 card-hover transition-all block">
           <h3 class="font-semibold text-sm mb-1">wayvnc man page</h3>
@@ -880,15 +809,11 @@ bindsym Mod4+Shift+v exec pkill wayvnc || wayvnc -o HEADLESS-1 10.0.0.1</code></
         </a>
         <a href="https://github.com/Hjdskes/cage" target="_blank" class="card rounded-lg p-4 card-hover transition-all block">
           <h3 class="font-semibold text-sm mb-1">cage — Wayland kiosk</h3>
-          <p class="text-xs" style="color:var(--muted-foreground);">The minimal Wayland compositor used to run the VNC viewer in fullscreen kiosk mode.</p>
+          <p class="text-xs" style="color:var(--muted-foreground);">The minimal Wayland compositor that runs the VNC viewer in fullscreen kiosk mode.</p>
         </a>
         <a href="https://tigervnc.org/" target="_blank" class="card rounded-lg p-4 card-hover transition-all block">
           <h3 class="font-semibold text-sm mb-1">TigerVNC</h3>
-          <p class="text-xs" style="color:var(--muted-foreground);">High-performance VNC client and server implementation used on the Pi side.</p>
-        </a>
-        <a href="https://networkmanager.dev/docs/api/latest/" target="_blank" class="card rounded-lg p-4 card-hover transition-all block">
-          <h3 class="font-semibold text-sm mb-1">NetworkManager Documentation</h3>
-          <p class="text-xs" style="color:var(--muted-foreground);">nmcli reference for connection profiles, MAC address locking, and IP configuration.</p>
+          <p class="text-xs" style="color:var(--muted-foreground);">High-performance VNC client used on the Pi side.</p>
         </a>
       </div>
     </section>
@@ -899,7 +824,7 @@ bindsym Mod4+Shift+v exec pkill wayvnc || wayvnc -o HEADLESS-1 10.0.0.1</code></
         <span>SidePi &mdash; Built with &#9829; for Raspberry Pi tinkerers</span>
         <div class="flex items-center gap-4">
           <a href="https://github.com/T9039/sidePi" target="_blank" class="hover:underline">GitHub</a>
-          <a href="https://github.com/T9039/sidePi/blob/main/Readme.md" class="hover:underline">Markdown</a>
+          <a href="https://github.com/T9039/sidePi/blob/main/README.md" target="_blank" class="hover:underline">Markdown</a>
         </div>
       </div>
     </footer>
@@ -908,100 +833,56 @@ bindsym Mod4+Shift+v exec pkill wayvnc || wayvnc -o HEADLESS-1 10.0.0.1</code></
 
   <!-- ===================== JAVASCRIPT ===================== -->
   <script>
-    // Theme toggle
     function toggleTheme() {
       const html = document.documentElement;
       html.classList.toggle('dark');
       localStorage.setItem('theme', html.classList.contains('dark') ? 'dark' : 'light');
       updateThemeIcons();
     }
-
     function updateThemeIcons() {
       const isDark = document.documentElement.classList.contains('dark');
       document.getElementById('sun-icon').classList.toggle('hidden', isDark);
       document.getElementById('moon-icon').classList.toggle('hidden', !isDark);
     }
-
-    // Load saved theme
     const savedTheme = localStorage.getItem('theme');
     if (savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
       document.documentElement.classList.add('dark');
     }
     updateThemeIcons();
 
-    // Sidebar
     function toggleSidebar() {
       document.getElementById('sidebar').classList.toggle('open');
     }
-
-    // Close sidebar on nav click (mobile)
     document.querySelectorAll('.toc-link').forEach(link => {
-      link.addEventListener('click', () => {
-        document.getElementById('sidebar').classList.remove('open');
-      });
+      link.addEventListener('click', () => document.getElementById('sidebar').classList.remove('open'));
     });
 
-    // Copy to clipboard
     function copyCode(btn) {
       const code = btn.parentElement.querySelector('code');
       const text = code.textContent;
       navigator.clipboard.writeText(text).then(() => {
         btn.textContent = 'Copied!';
         btn.classList.add('copied');
-        setTimeout(() => {
-          btn.textContent = 'Copy';
-          btn.classList.remove('copied');
-        }, 2000);
+        setTimeout(() => { btn.textContent = 'Copy'; btn.classList.remove('copied'); }, 2000);
       }).catch(() => {
         btn.textContent = 'Failed';
         setTimeout(() => btn.textContent = 'Copy', 2000);
       });
     }
 
-    // Detail toggle (expandable sections)
     function toggleDetail(el) {
       const content = el.parentElement.querySelector('.detail-content');
       const arrow = el.querySelector('.detail-arrow');
-      if (content) {
-        content.classList.toggle('open');
-      }
-      if (arrow) {
-        arrow.classList.toggle('open');
-      }
+      if (content) content.classList.toggle('open');
+      if (arrow) arrow.classList.toggle('open');
     }
 
-    // Tab switcher
-    function switchTab(btn, tabId) {
-      const container = btn.parentElement;
-      const tabs = container.querySelectorAll('.tab-btn');
-      const panes = container.parentElement.querySelectorAll('.tab-pane');
-      tabs.forEach(t => {
-        t.classList.remove('active');
-        t.setAttribute('aria-selected', 'false');
-      });
-      panes.forEach(p => p.classList.remove('active'));
-      btn.classList.add('active');
-      btn.setAttribute('aria-selected', 'true');
-      document.getElementById(tabId).classList.add('active');
-    }
-
-    // Fade-in on scroll (for sections)
     const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-        }
-      });
+      entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
     }, { threshold: 0.1 });
-
     document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
-
-    // Add fade-in to sections that load below fold
     document.querySelectorAll('section').forEach((section, i) => {
-      if (i > 0) {
-        section.classList.add('fade-in');
-        observer.observe(section);
-      }
+      if (i > 0) { section.classList.add('fade-in'); observer.observe(section); }
     });
   </script>
 
